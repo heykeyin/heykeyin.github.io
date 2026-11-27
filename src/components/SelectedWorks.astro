@@ -1,6 +1,8 @@
 ---
 import { selectedProjects } from '../data/selected-projects';
 import ProjectCard from './ProjectCard.astro';
+import BuildingBlocksCard from './BuildingBlocksCard.astro';
+import { buildingBlocksCase } from '../data/buildingblocks';
 import OngoingWorkCard from './OngoingWorkCard.astro';
 
 const summaries: Record<string, string> = {
@@ -14,9 +16,11 @@ const summaries: Record<string, string> = {
 ---
 {selectedProjects.length > 0 && (
   <section class="site-shell home-works" id="works" aria-labelledby="works-title">
-    <h2 class="visually-hidden" id="works-title">Selected Works</h2>
+    <h2 class="visually-hidden" id="works-title" lang="en">Selected Works</h2>
     <div class="home-works-grid">
-      {selectedProjects.map((project, index) => <ProjectCard project={project} eager={index === 0} summary={summaries[project.slug]} />)}
+      {selectedProjects.map((project, index) => project.slug === buildingBlocksCase.slug
+        ? <BuildingBlocksCard project={project} />
+        : <ProjectCard project={project} eager={index === 0} summary={summaries[project.slug]} />)}
       <OngoingWorkCard summary="海外语音社交、电商独立站及企业官网改版，持续整理中。" />
     </div>
   </section>

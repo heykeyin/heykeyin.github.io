@@ -1,5 +1,9 @@
 Tool logo sources
 
+Gemini and Grok
+Monochrome brand marks from Lobe Icons, see LOBE-LICENSE.txt.
+https://github.com/lobehub/lobe-icons/tree/master/packages/static-svg
+
 Figma, CSS3, React
 Devicon 2.18.0, original SVG variants
 https://github.com/devicons/devicon

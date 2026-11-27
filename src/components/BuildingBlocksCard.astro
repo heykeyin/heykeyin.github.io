@@ -1,0 +1,135 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { buildingBlocksDesigns } from '../data/buildingblocks';
+interface Props {
+  project: { slug: string; title: string; description: string; tags: string[]; cover: string };
+}
+const { project } = Astro.props;
+const covers = buildingBlocksDesigns?.map(({ images: [cover] }) => cover) ?? [];
+---
+<div class="buildingblocks-card" data-buildingblocks-card>
+  <ProjectCard project={project}>
+    <div slot="media" class="buildingblocks-media project-card-media" data-buildingblocks-media>
+      {covers.map(({title, src, width, height}, index) => (
+        <div class="buildingblocks-slide" hidden={index !== 0}>
+          <img data-work-image src={src} width={width} height={height}
+            alt={title} loading="lazy" decoding="async" draggable="false" />
+        </div>
+      ))}
+    </div>
+    <div slot="controls" class="buildingblocks-controls" role="group" aria-label="作品封面切换" hidden>
+      <button class="buildingblocks-arrow" type="button" data-step="-1" aria-label="上一张封面">←</button>
+      <div class="buildingblocks-dots">
+        {covers.map(({title}, index) => (
+          <button type="button" data-slide={index} aria-pressed={index === 0} aria-label={`显示 ${title}`}><span></span></button>
+        ))}
+      </div>
+      <button class="buildingblocks-arrow" type="button" data-step="1" aria-label="下一张封面">→</button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+  </ProjectCard>
+</div>
+
+<script>
+  const card = document.querySelector('[data-buildingblocks-card]');
+  const media = card?.querySelector<HTMLElement>('[data-buildingblocks-media]');
+  const controls = card?.querySelector<HTMLElement>('.buildingblocks-controls');
+  const link = card?.querySelector('a');
+
+  if (media && controls && link) {
+    const slides = [...media.querySelectorAll<HTMLElement>('.buildingblocks-slide')];
+    const dots = [...controls.querySelectorAll<HTMLButtonElement>('[data-slide]')];
+    const status = controls.querySelector('[role="status"]');
+    let current = 0;
+    let touch: { x: number; y: number } | undefined;
+    let swipedAt = -Infinity;
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.hidden = i !== current; });
+      dots.forEach((dot, i) => { dot.setAttribute('aria-pressed', String(i === current)); });
+      if (status) status.textContent = slides[current].querySelector('img')?.alt ?? '';
+    };
+
+    controls.hidden = false;
+    controls.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => {
+      button.addEventListener('click', () => show(current + Number(button.dataset.step)));
+    });
+    dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
+    media.addEventListener('touchstart', event => {
+      const point = event.touches[0];
+      touch = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : undefined;
+      swipedAt = -Infinity;
+    }, { passive: true });
+    media.addEventListener('touchcancel', () => { touch = undefined; }, { passive: true });
+    media.addEventListener('touchend', event => {
+      if (!touch) return;
+      const point = event.changedTouches[0];
+      const dx = point.clientX - touch.x;
+      const dy = point.clientY - touch.y;
+      touch = undefined;
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+      swipedAt = performance.now();
+      show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    link.addEventListener('click', event => {
+      if (event.detail > 0 && event.target instanceof Node && media.contains(event.target) && performance.now() - swipedAt < 450) {
+        event.preventDefault();
+        return;
+      }
+    });
+  }
+</script>
+
+<style>
+  .buildingblocks-card { position: relative; min-width: 0; }
+  .buildingblocks-media { touch-action: pan-y pinch-zoom; }
+  .buildingblocks-controls {
+    position: absolute;
+    inset: 5px 5px auto;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    pointer-events: none;
+  }
+  .buildingblocks-controls[hidden], .buildingblocks-slide[hidden] { display: none; }
+  .buildingblocks-controls button { pointer-events: auto; }
+  .buildingblocks-arrow::before, .buildingblocks-dots {
+    border: 0;
+    border-radius: var(--radius-pill);
+    corner-shape: round;
+    background: rgb(255 255 255 / 92%);
+  }
+  .buildingblocks-arrow {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: var(--control-size);
+    height: var(--control-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    corner-shape: round;
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+  }
+  .buildingblocks-arrow::before { content: ''; position: absolute; inset: 4.5px; z-index: -1; }
+  .buildingblocks-dots { position: absolute; bottom: 8px; left: 50%; display: flex; transform: translateX(-50%); }
+  .buildingblocks-dots button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    corner-shape: round;
+    background: transparent;
+  }
+  .buildingblocks-dots span { width: 6px; height: 6px; border-radius: 50%; corner-shape: round; background: var(--text-secondary); }
+  .buildingblocks-dots [aria-pressed="true"] span { background: var(--text); transform: scale(1.35); }
+</style>

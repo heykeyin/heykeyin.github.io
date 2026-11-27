@@ -1,4 +1,5 @@
 ---
+import HeadingText from "../components/HeadingText.astro";
 import { Image } from 'astro:assets';
 import portrait from '../assets/keyin-portrait.jpg';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -15,10 +16,11 @@ import ResumeContacts from '../components/ResumeContacts.astro';
     </div>
 
     <div class="resume-print-page">
+      <header class="resume-running"><strong>{resume.name}</strong><span>{resume.role}</span></header>
       <header class="resume-profile">
         <div>
           <p class="resume-profile-label"><span aria-hidden="true">01</span> 个人资料</p>
-          <h1>{resume.name}</h1>
+          <h1><HeadingText text={resume.name} /></h1>
           <p class="resume-role">{resume.role}</p>
           <p class="resume-focus">{resume.focus}</p>
           <div class="resume-contact">
@@ -31,7 +33,7 @@ import ResumeContacts from '../components/ResumeContacts.astro';
       </header>
 
       <section aria-labelledby="strengths-title">
-        <h2 id="strengths-title"><span aria-hidden="true">02</span> 个人优势</h2>
+        <h2 id="strengths-title"><span aria-hidden="true">02</span> <HeadingText text="个人优势" /></h2>
         <dl class="resume-facts">
           {resume.strengths.map(({ title, detail }) => (
             <div><dt>{title}</dt><dd>{detail}</dd></div>
@@ -40,12 +42,12 @@ import ResumeContacts from '../components/ResumeContacts.astro';
       </section>
 
       <section aria-labelledby="employment-title">
-        <h2 id="employment-title"><span aria-hidden="true">03</span> 工作经历</h2>
+        <h2 id="employment-title"><span aria-hidden="true">03</span> <HeadingText text="工作经历" /></h2>
         <ol class="resume-timeline" role="list">
           {resume.employment.map(({ company, role, dates, duties }) => (
             <li>
               <header class="resume-entry">
-                <h3>{company}</h3>
+                <h3><HeadingText text={company} /></h3>
                 <div class="resume-entry-meta"><span>{role}</span><span class="resume-date">{dates}</span></div>
               </header>
               <ul class="resume-duties">
@@ -65,12 +67,12 @@ import ResumeContacts from '../components/ResumeContacts.astro';
       </header>
 
       <section aria-labelledby="projects-title">
-        <h2 id="projects-title"><span aria-hidden="true">04</span> 重点项目</h2>
-        <ul class="resume-timeline" role="list">
+        <h2 id="projects-title"><span aria-hidden="true">04</span> <HeadingText text="重点项目" /></h2>
+        <ul class="resume-projects" role="list">
           {resume.projects.map(({ name, role, dates, context, contributions }) => (
             <li>
               <header class="resume-entry">
-                <h3>{name}</h3>
+                <h3><HeadingText text={name} /></h3>
                 <div class="resume-entry-meta"><span>{role}</span>{dates && <span class="resume-date">{dates}</span>}</div>
               </header>
               <p class="resume-project-context">{context}</p>
@@ -83,16 +85,16 @@ import ResumeContacts from '../components/ResumeContacts.astro';
       </section>
 
       <section aria-labelledby="research-title">
-        <h2 id="research-title"><span aria-hidden="true">05</span> 其他研究项目</h2>
+        <h2 id="research-title"><span aria-hidden="true">05</span> <HeadingText text="其他研究项目" /></h2>
         <ul class="resume-research">
           {resume.research.map(({ title, detail }) => (
-            <li><h3>{title}</h3><p>{detail}</p></li>
+            <li><h3><HeadingText text={title} /></h3><p>{detail}</p></li>
           ))}
         </ul>
       </section>
 
       <section aria-labelledby="skills-title">
-        <h2 id="skills-title"><span aria-hidden="true">06</span> 工作技能</h2>
+        <h2 id="skills-title"><span aria-hidden="true">06</span> <HeadingText text="工作技能" /></h2>
         <dl class="resume-facts">
           {resume.skills.map(({ title, items }) => (
             <div>
@@ -105,7 +107,7 @@ import ResumeContacts from '../components/ResumeContacts.astro';
         </dl>
       </section>
       <section aria-labelledby="education-title">
-        <h2 id="education-title"><span aria-hidden="true">07</span> 教育经历</h2>
+        <h2 id="education-title"><span aria-hidden="true">07</span> <HeadingText text="教育经历" /></h2>
         <dl class="resume-facts resume-education">
           <div><dt>广州美术学院</dt><dd>视觉传达专业</dd></div>
           <div><dt>广东轻工职业技术大学</dt><dd>交互设计</dd></div>
@@ -117,6 +119,20 @@ import ResumeContacts from '../components/ResumeContacts.astro';
 </SiteLayout>
 
 <style>
+  @font-face {
+    font-family: 'Resume Sans';
+    src: url('/resume/fonts/KeyinResumeSans-Regular.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Resume Sans';
+    src: url('/resume/fonts/KeyinResumeSans-Bold.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 700;
+    font-display: block;
+  }
   .resume {
     --shell-width: 1140px;
     padding-block: 30px 58px;
@@ -152,7 +168,7 @@ import ResumeContacts from '../components/ResumeContacts.astro';
     width: clamp(180px, 14vw, 196px);
     height: auto;
     aspect-ratio: 3 / 4;
-    border-radius: 8px;
+    border-radius: var(--radius-small);
     object-fit: cover;
     object-position: center;
   }
@@ -190,6 +206,7 @@ import ResumeContacts from '../components/ResumeContacts.astro';
     width: 7px;
     height: 7px;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--accent);
   }
   .resume-entry {
@@ -210,6 +227,8 @@ import ResumeContacts from '../components/ResumeContacts.astro';
   .resume-duties li + li { margin-top: 4px; }
   .resume-project-context, .resume-research p { margin-top: 5px; }
   .resume-research li + li { margin-top: 16px; }
+  .resume-projects { list-style: none; padding: 0; margin: 0; }
+  .resume-projects > li + li { margin-top: 26px; }
 
   @media screen and (max-width: 850px) {
     .resume section { grid-template-columns: minmax(0, 1fr); }
@@ -226,18 +245,31 @@ import ResumeContacts from '../components/ResumeContacts.astro';
   @page { size: A4 portrait; margin: 0; }
   @media print {
     .resume-actions { display: none; }
-    .resume { width: auto; margin: 0; padding: 0; font-size: 11pt; line-height: 1.4; print-color-adjust: exact; }
+    .resume {
+      --resume-section-width: 32mm;
+      --resume-column-gap: 8mm;
+      width: auto;
+      margin: 0;
+      padding: 0;
+      font-family: 'Resume Sans', sans-serif;
+      font-synthesis: none;
+      font-size: 10pt;
+      line-height: 1.4;
+      word-break: normal;
+      overflow-wrap: break-word;
+      print-color-adjust: exact;
+    }
     .resume-print-page {
       display: flex;
       flex-direction: column;
-      gap: 3.6mm;
+      gap: 3mm;
       width: 210mm;
       min-height: 296.5mm;
-      padding: 11mm 13mm 10mm;
+      padding: 12mm 16mm 10mm;
       break-inside: avoid;
     }
-    .resume-actions + .resume-print-page { gap: 1mm; }
     .resume-print-page + .resume-print-page { break-before: page; }
+    .resume-print-page > * { flex-shrink: 0; }
     .resume-profile { padding: 0; gap: 6mm; break-inside: avoid; }
     .resume-portrait { width: 34mm; border-radius: 2mm; }
     .resume-contact {
@@ -245,27 +277,38 @@ import ResumeContacts from '../components/ResumeContacts.astro';
       flex-wrap: wrap;
       gap: 0 4mm;
       margin-top: 2mm;
-      font-size: 9.5pt;
+      font-size: 9pt;
     }
     .resume-focus { margin-top: 1mm; }
     .resume-profile-label { margin-bottom: 1.5mm; }
-    .resume h1 { font-size: 26pt; }
+    .resume h1 { font-size: 28pt; }
     .resume-role { font-size: 13pt; margin-top: 1mm; }
-    .resume-running { display: flex; font-size: 10pt; }
-    .resume section { display: block; padding: 2mm 0 0; break-inside: avoid; }
-    .resume h2 { margin-bottom: 2.3mm; font-size: 13pt; break-after: avoid; }
-    section[aria-labelledby="education-title"] { padding-top: 1mm; margin-top: -3mm; font-size: 10pt; line-height: 1.3; }
-    #education-title { margin-bottom: 1mm; }
+    .resume-running { display: flex; font-size: 8.5pt; padding-bottom: 2mm; border-bottom: 1px solid var(--line); color: var(--text-secondary); }
+    .resume section {
+      display: grid;
+      grid-template-columns: var(--resume-section-width) minmax(0, 1fr);
+      column-gap: var(--resume-column-gap);
+      padding: 2mm 0 0;
+      break-inside: avoid;
+    }
+    .resume h2 { margin: 0; font-size: 14pt; line-height: 1.35; white-space: nowrap; break-after: avoid; }
+    .resume :is(p, li, dd) { widows: 2; orphans: 2; }
+    .resume h2 span { display: block; margin: 0 0 1mm; }
     .resume h2 span, .resume-profile-label { font-size: 9pt; }
-    .resume h3 { font-size: 11pt; }
-    .resume-entry-meta { grid-template-columns: auto 32mm; font-size: 9.5pt; }
+    .resume h3 { font-size: 10.5pt; }
+    .resume-entry { grid-template-columns: minmax(0, 1fr); gap: .6mm; }
+    .resume-entry-meta { display: flex; justify-content: space-between; gap: 2mm; font-size: 8.5pt; text-align: start; }
+    .resume-entry h3, .resume-entry-meta span { white-space: nowrap; }
     .resume-timeline { padding-left: 13px; }
     .resume-timeline > li { break-inside: avoid; }
     .resume-timeline > li::before { left: -17px; }
-    .resume-timeline > li + li { margin-top: 3mm; }
-    .resume-facts { gap: 1mm; }
-    .resume-facts > div { grid-template-columns: 32mm minmax(0, 1fr); }
-    .resume-education > div { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+    .resume-timeline > li + li { margin-top: 4mm; }
+    .resume-projects > li { break-inside: avoid; }
+    .resume-projects > li + li { margin-top: 2mm; }
+    .resume-facts { gap: 2mm; }
+    .resume-facts > div { grid-template-columns: 30mm minmax(0, 1fr); gap: 2mm; }
+    .resume-education > div { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2mm; }
+    .resume-education :is(dt, dd) { white-space: nowrap; }
     .resume-duties { margin-top: 1mm; }
     .resume-duties li + li { margin-top: .65mm; }
     .resume-project-context, .resume-research p { margin-top: .7mm; }

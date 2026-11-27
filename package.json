@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "resume:pdf": "node scripts/export-resume.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
     "astro": "7.4.11",
+    "budoux": "^0.10.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }

@@ -1,0 +1,9 @@
+Keyin Resume Sans Regular / Bold
+
+Source: Noto Sans SC, Google Fonts / Adobe.
+https://github.com/google/fonts/tree/main/ofl/notosanssc
+License: SIL Open Font License 1.1, see LICENSE.txt.
+
+The complete variable TrueType source was instantiated at weights 400 and 700
+with FontTools 4.68.0 and renamed Keyin Resume Sans. No character or glyph
+subsetting was performed on these two static source fonts.

@@ -33,3 +33,28 @@ const { description, projectSlug } = Astro.props;
     <ContactModal />
   </body>
 </html>
+
+<script>
+  function updateTruncationTooltip(event: Event) {
+    if (!(event.target instanceof Element)) return;
+    const label = event.target.closest<HTMLElement>('[data-truncate]');
+    if (!label) return;
+    if (label.scrollWidth > label.clientWidth) {
+      label.title = label.textContent?.trim() ?? '';
+    } else {
+      label.removeAttribute('title');
+    }
+  }
+
+  document.addEventListener('pointerover', updateTruncationTooltip);
+  document.addEventListener('focusin', updateTruncationTooltip);
+
+  function suppressWorkImageMenu(event: Event) {
+    if (event.target instanceof HTMLImageElement && event.target.hasAttribute('data-work-image')) {
+      event.preventDefault();
+    }
+  }
+
+  document.addEventListener('contextmenu', suppressWorkImageMenu);
+  document.addEventListener('dragstart', suppressWorkImageMenu);
+</script>

@@ -1,10 +1,10 @@
 ---
+import HeadingText from "../components/HeadingText.astro";
 import SiteLayout from '../layouts/SiteLayout.astro';
 import CopyButton from '../components/CopyButton.astro';
 import { Image } from 'astro:assets';
 import portrait from '../assets/keyin-portrait.jpg';
 import { Watcher } from '../components/eye-tracker/Watcher';
-import ResumeContacts from '../components/ResumeContacts.astro';
 import { site } from '../data/site';
 import { toolkit } from '../data/toolkit';
 
@@ -14,12 +14,24 @@ const intro = [
   '我关注产品的易用性、设计一致性与实际落地，希望通过清晰、高效的体验，帮助用户更顺畅地完成任务，让设计真正服务于用户需求与产品目标。',
 ];
 
-const focusAreas = ['产品设计', '用户体验', '交互设计', '视觉设计', '设计系统', '多端设计'];
+const focusAreas = ['产品设计', '交互设计', '视觉设计', '设计系统'];
+const [designTools, aiTools] = toolkit.map(group => group.tools);
+const aboutAiTools = [
+  ...aiTools,
+  { name: 'Gemini', logo: 'gemini' },
+  { name: 'Grok', logo: 'grok' },
+];
+const aboutToolkit = [
+  { label: '设计与原型工具', tools: designTools },
+  { label: 'AI 助手与生成工具', tools: ['chatgpt', 'gemini', 'claude', 'grok', 'midjourney', 'jimeng']
+      .flatMap(logo => aboutAiTools.filter(tool => tool.logo === logo)) },
+  { label: 'AI 开发协作', tools: aiTools.filter(({ logo }) => logo === 'codex' || logo === 'cursor') },
+];
 const expertise = [
-  { id: 'b2b-product', icon: 'layers', title: '产品与业务理解', description: '理解产品目标与业务需求，梳理复杂信息、角色关系及核心任务，形成清晰、合理的产品解决方案。' },
-  { id: 'ux-interaction', icon: 'pointer', title: '用户体验与交互', description: '从用户场景出发，构建信息架构、操作流程与交互反馈，关注产品的易用性与操作效率。' },
-  { id: 'design-systems', icon: 'component', title: '视觉设计与规范', description: '兼顾界面表现与实际使用体验，通过组件规范、设计系统与视觉统一，提升产品的一致性与可维护性。' },
-  { id: 'mobile-app', icon: 'monitor', title: '多端产品设计', description: '具备 Web、移动端 App 等产品设计经验，结合不同设备与使用场景，优化界面布局及交互体验。' },
+  { id: 'b2b-product', icon: 'layers', title: '产品与业务理解', description: '理解业务目标、用户角色与核心流程，将复杂需求转化为清晰的信息架构与产品方案。' },
+  { id: 'ux-interaction', icon: 'pointer', title: '用户体验与交互', description: '围绕真实使用场景规划任务路径、页面结构与交互反馈，提升产品易用性与操作效率。' },
+  { id: 'design-systems', icon: 'palette', title: '视觉设计与规范', description: '建立统一的视觉语言与组件规范，兼顾界面表现、一致性与可维护性。' },
+  { id: 'mobile-app', icon: 'devices', title: '多端产品设计', description: '覆盖 Web 后台、企业官网及移动 App，适配不同设备与使用场景。' },
 ] as const;
 const experience = [
   {
@@ -56,6 +68,9 @@ const experience = [
 const icons = {
   layers: 'M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5',
   monitor: 'M4 4h16v12H4zM12 16v4m-4 0h8',
+  pointer: 'M10 3v2M3 10h2M5 5l2 2m7-1 1-2M6 14l-2 1m6-5 4 11 2-5 5-2Z',
+  palette: 'M12 3a9 9 0 1 0 0 18h1a1.5 1.5 0 0 0 1-2.6 1.5 1.5 0 0 1 1-2.6h2a4 4 0 0 0 4-4C21 7 17 3 12 3ZM7 11h.01M9 7h.01M14 7h.01M17 10h.01',
+  devices: 'M12 16H3V4h17v3M8 20h4m-2-4v4m4-10h7v11h-7zm3 8h1',
 };
 const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
 ---
@@ -64,7 +79,7 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
   <article class="site-shell about-page">
     <section class="profile" aria-labelledby="about-title" data-eye-tracker-region>
       <div>
-        <h1 class="page-title" id="about-title">让设计连接业务需求<br />与用户体验。</h1>
+        <h1 class="page-title" id="about-title"><HeadingText text="让设计连接业务需求" /><br /><HeadingText text="与用户体验。" /></h1>
         <div class="profile-copy">
           {intro.map((paragraph) => <p>{paragraph}</p>)}
         </div>
@@ -75,31 +90,22 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
         <div class="profile-portrait">
           <div class="profile-portrait-crop">
             <Image src={portrait} alt="Keyin.li 的个人肖像" format="webp" quality={90}
-              width={640} widths={[320, 480, 640]} sizes="260px"
+              width={640} widths={[320, 480, 640]} sizes="(max-width: 459px) 130px, 240px"
               loading="eager" decoding="async" />
           </div>
         </div>
         <div class="profile-info">
-          <h2>{site.name}</h2>
-          <p class="profile-role">UI/UX 产品设计师</p>
-          <ResumeContacts />
-          <p class="profile-direction">B端产品 · C端体验 · 多端设计</p>
-          <ul class="profile-details" role="list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2" />
-              </svg>
-              <span>中国 · 广州</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18m-11 0v2h4v-2" />
-              </svg>
-              <span>企业产品 / 消费产品 / 多端设计</span>
-            </li>
+          <header class="profile-identity">
+            <h2><HeadingText text={site.name} /></h2>
+            <p class="profile-role">UI/UX 产品设计师</p>
+          </header>
+          <p class="profile-location">中国 · 广州</p>
+          <ul class="profile-contacts" aria-label="联系方式" role="list">
+            <li><a data-truncate href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a data-truncate href={site.portfolio}>{new URL(site.portfolio).hostname}</a></li>
           </ul>
           <div class="profile-focus">
-            <h3>专注领域</h3>
+            <h3><HeadingText text="专注领域" /></h3>
             <ul class="chips" role="list">
               {focusAreas.map(label => <li class="chip">{label}</li>)}
             </ul>
@@ -109,7 +115,7 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
     </section>
 
     <section class="about-section" aria-labelledby="expertise-title">
-      <h2 id="expertise-title">专业能力</h2>
+      <h2 id="expertise-title"><HeadingText text="专业能力" /></h2>
       <div class="expertise-grid">
         {expertise.map(({ id, icon, title, description }, index) => (
           <div class="expertise-item" id={id} tabindex="-1">
@@ -118,7 +124,7 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
               <span class="step-number">{stepNumber(index)}</span>
             </span>
             <div>
-              <h3>{title}</h3>
+              <h3><HeadingText text={title} /></h3>
               <p>{description}</p>
             </div>
           </div>
@@ -127,7 +133,7 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
     </section>
 
     <section class="about-section" aria-labelledby="experience-title">
-      <h2 id="experience-title">工作经历</h2>
+      <h2 id="experience-title"><HeadingText text="工作经历" /></h2>
       <ol class="timeline" role="list">
         {experience.map(({ company, role, period, overview, description, projects, tags, categories }) => (
           <li class="timeline-item">
@@ -148,7 +154,7 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
               </summary>
               <div class="timeline-content">
                 <p class="experience-description">{description}</p>
-                <h3>项目经历</h3>
+                <h3><HeadingText text="项目经历" /></h3>
                 <ul class="experience-projects">
                   {projects.map((project) => <li>{project}</li>)}
                 </ul>
@@ -161,11 +167,11 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
     </section>
 
     <section class="about-section" aria-labelledby="toolkit-title">
-      <h2 id="toolkit-title">工具与技术</h2>
+      <h2 id="toolkit-title"><HeadingText text="工具与技术" /></h2>
       <div class="toolkit">
-        {toolkit.map(({ label, tools }, index) => (
+        {aboutToolkit.map(({ label, tools }, index) => (
           <div class="toolkit-group">
-            <h3><span class="toolkit-index">{stepNumber(index)}</span> {label}</h3>
+            <h3><span class="toolkit-index">{stepNumber(index)}</span> <HeadingText text={label} /></h3>
             <ul class="chips" role="list">
               {tools.map(({ name, logo }) => (
                 <li class="chip toolkit-chip">
@@ -180,7 +186,7 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
     </section>
 
     <section class="about-section" aria-labelledby="about-contact-title">
-      <h2 id="about-contact-title">联系方式</h2>
+      <h2 id="about-contact-title"><HeadingText text="联系方式" /></h2>
       <div>
         <p class="contact-intro">保持联系，一起探索更多设计可能。</p>
         <div class="contact-actions">
@@ -230,7 +236,7 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
     gap: clamp(22px, 3.6vw, 48px);
     padding-block: clamp(60px, 8vw, 112px);
   }
-  .profile .page-title { font-size: clamp(32px, 4vw, 54px); line-height: 1.15; word-break: keep-all; overflow-wrap: anywhere; }
+  .profile .page-title { font-size: clamp(32px, 4vw, 54px); line-height: 1.15; overflow-wrap: anywhere; }
   .profile-copy {
     max-width: 34em;
     margin-top: 22px;
@@ -243,21 +249,18 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
   .profile-card {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
     align-items: center;
     gap: 16px;
-    padding: clamp(16px, 2vw, 24px);
+    --profile-padding: clamp(16px, 2vw, 24px);
+    padding: var(--profile-padding);
     border: 1px solid var(--line);
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-profile);
     background: rgb(255 255 255 / 46%);
   }
   .profile-card h2 { font-size: 27px; font-weight: 650; line-height: 1.2; letter-spacing: -.04em; }
   .profile-role { margin-top: 7px; font-size: 15px; font-weight: 600; }
-  .profile-direction { margin-top: 6px; color: var(--text-secondary); font-size: 13px; }
-  .profile-portrait {
-    width: min(210px, 100%);
-    margin: 0 auto;
-  }
+  .profile-portrait { width: 100%; }
   .profile-watcher {
     position: absolute;
     inset: 20px 20px auto auto;
@@ -265,15 +268,12 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
     filter: drop-shadow(0 3px 7px rgb(0 0 0 / 9%));
   }
   .profile-portrait-crop {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: var(--radius-media);
+    border-radius: max(var(--radius-min), calc(var(--radius-profile) - var(--profile-padding)));
   }
   @media (max-width: 640px) {
     .profile-watcher { inset: 10px 10px auto auto; width: 44px; filter: none; }
-  }
-  @media (max-width: 459px) {
-    .profile-portrait { width: min(210px, calc(100% - 76px)); }
   }
   .profile-portrait img {
     display: block;
@@ -283,27 +283,25 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
     object-position: center;
   }
   .profile-info { min-width: 0; }
-  .profile-details {
-    list-style: none;
-    margin: 12px 0 0;
-    padding: 12px 0 0;
-    border-top: 1px solid var(--line);
-    display: grid;
-    gap: 6px;
-    color: var(--text-secondary);
-    font-size: 13px;
+  .profile-identity { min-height: 56px; padding-right: 72px; }
+  .profile-location, .profile-contacts { color: var(--text-secondary); font-size: 13px; }
+  .profile-location { margin-top: 10px; }
+  .profile-contacts { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .profile-contacts li { min-width: 0; }
+  .profile-contacts a { display: block; text-decoration: underline; text-underline-offset: 2px; }
+  .profile-focus { margin-top: 14px; }
+  .profile-focus .chips { gap: 6px; }
+  .profile-focus .chip { font-size: var(--text-label-compact-size); }
+  @media (min-width: 761px) and (max-width: 959px) {
+    .profile-card { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .profile-identity { padding-right: 0; }
+    .profile-card { padding-top: 84px; }
   }
-  .profile-details li { display: flex; gap: 7px; align-items: flex-start; }
-  .profile-details svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
-  .profile-focus { margin-top: 16px; }
-  .profile-focus .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .profile-focus .chip { padding-inline: 3px; text-align: center; font-size: var(--text-label-compact-size); }
-  @media (min-width: 960px), (min-width: 460px) and (max-width: 760px) {
-    .profile-card {
-    position: relative; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
-  }
-  @media (min-width: 460px) and (max-width: 640px) {
-    .profile-card { padding-top: 56px; }
+  @media (max-width: 640px) {
+    .profile-card { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; }
+    .profile-identity { min-height: 44px; padding-right: 38px; }
+    .profile-card h2 { font-size: 23px; }
+    .profile-role { font-size: 13px; }
   }
   .profile-focus h3 { margin-bottom: 10px; font-size: 14px; font-weight: 600; }
   .chips, .timeline { list-style: none; margin: 0; padding: 0; }
@@ -331,14 +329,14 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
   .expertise-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 16px;
+    grid-auto-rows: 1fr;
+    gap: 16px;
   }
   .expertise-item {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
     align-content: start;
     gap: 12px;
-    padding: 14px 15px;
+    padding: 16px;
     border-radius: var(--radius-card);
     background: rgb(255 255 255 / 46%);
     scroll-margin-block-start: 20px;
@@ -351,10 +349,11 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
     font-size: 13px;
     font-variant-numeric: tabular-nums;
   }
-  .expertise-marker { display: grid; justify-items: center; align-content: start; gap: 4px; padding-top: 2px; }
+  .expertise-marker { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .expertise-marker .step-number { font-size: var(--text-label-compact-size); }
   .expertise-marker svg {
-    width: 17px;
-    height: 17px;
+    width: 20px;
+    height: 20px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.65;
@@ -367,7 +366,10 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
     border-radius: var(--radius-card);
     transition: background-color var(--about-motion) ease;
   }
-  .timeline details[open], .timeline details:hover { background: rgb(255 255 255 / 46%); }
+  .timeline details[open] { background: rgb(255 255 255 / 46%); }
+  @media (hover: hover) {
+    .timeline details:hover { background: rgb(255 255 255 / 46%); }
+  }
   summary {
     position: relative;
     display: grid;
@@ -431,6 +433,7 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
     height: 11px;
     border: 2px solid var(--text-secondary);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--surface-page);
     transform: translateX(-50%);
   }
@@ -478,11 +481,13 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
 
   .contact-intro { margin-bottom: 12px; color: var(--text-secondary); }
   @media (max-width: 760px) {
-    .profile { grid-template-columns: minmax(0, 1fr); }
+    .profile { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
   }
   .contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; }
   .contact-actions .button-pill { padding-inline: 14px; border-color: var(--line); background: transparent; }
-  .contact-actions .button-pill:hover { background: var(--surface-card); }
+  @media (hover: hover) {
+    .contact-actions .button-pill:hover { background: var(--surface-card); }
+  }
   .contact-actions a { overflow-wrap: anywhere; }
 
   .wechat-dialog {
@@ -490,7 +495,7 @@ const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
     margin: auto;
     padding: 8px 12px 12px;
     border: 0;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-dialog);
     background: var(--surface-card);
     color: var(--text);
   }

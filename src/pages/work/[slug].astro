@@ -2,14 +2,16 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ProjectHeading from '../../components/ProjectHeading.astro';
 import ProjectGallery from '../../components/ProjectGallery.astro';
-import projectData from '../../data/projects.json';
-import { selectedProjects } from '../../data/selected-projects';
+import BuildingBlocksDetails from '../../components/BuildingBlocksDetails.astro';
+import { buildingBlocksCase } from '../../data/buildingblocks';
+import { selectedProjects, workProjects } from '../../data/selected-projects';
 
 export function getStaticPaths() {
-  return projectData.projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+  return workProjects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 
 const { project } = Astro.props;
+const isBuildingBlocks = project.slug === buildingBlocksCase.slug;
 const index = selectedProjects.findIndex(({ slug }) => slug === project.slug);
 const position = String(index + 1).padStart(2, '0');
 const total = String(selectedProjects.length).padStart(2, '0');
@@ -36,8 +38,12 @@ const adjacent = [
         </div>
       )}
     </nav>
-    <ProjectHeading project={project} />
-    <ProjectGallery images={project.images} />
+    {isBuildingBlocks ? <BuildingBlocksDetails /> : (
+      <>
+        <ProjectHeading project={project} />
+        <ProjectGallery images={project.images} />
+      </>
+    )}
     <div class="detail-end">
       <a class="button-pill" href="/#works">返回全部作品</a>
       <a class="button-pill" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>

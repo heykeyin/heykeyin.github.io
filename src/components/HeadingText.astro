@@ -1,0 +1,11 @@
+---
+import { loadDefaultSimplifiedChineseParser } from 'budoux';
+
+interface Props { text: string }
+const { text } = Astro.props;
+const isChinese = /\p{Script=Han}/u.test(text);
+const segments = isChinese ? loadDefaultSimplifiedChineseParser().parse(text) : [text];
+---
+{segments.length > 1 ? (
+  <span class="text-word-breaks">{segments.map((segment, index) => <>{index > 0 && <wbr />}{segment}</>)}</span>
+) : text}

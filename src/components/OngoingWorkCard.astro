@@ -8,7 +8,7 @@ const { summary, sizes = '(max-width: 640px) calc(100vw - 38px), (max-width: 114
     <div slot="media" class="ongoing-media project-card-media" data-ongoing-media>
       {ongoingCovers.map(({name, src, srcset}, index) => (
         <div class="ongoing-slide" hidden={index !== 0}>
-          <img src={src} srcset={srcset} sizes={sizes} width="1440" height="810"
+          <img data-work-image src={src} srcset={srcset} sizes={sizes} width="1440" height="810"
             alt={name} loading="lazy" decoding="async" draggable="false" />
         </div>
       ))}
@@ -106,6 +106,7 @@ const { summary, sizes = '(max-width: 640px) calc(100vw - 38px), (max-width: 114
   .ongoing-arrow::before, .ongoing-dots {
     border: 0;
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: rgb(255 255 255 / 92%);
   }
   .ongoing-arrow {
@@ -118,6 +119,7 @@ const { summary, sizes = '(max-width: 640px) calc(100vw - 38px), (max-width: 114
     padding: 0;
     border: 0;
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: transparent;
     color: var(--text);
     font-size: 15px;
@@ -132,8 +134,9 @@ const { summary, sizes = '(max-width: 640px) calc(100vw - 38px), (max-width: 114
     padding: 0;
     border: 0;
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: transparent;
   }
-  .ongoing-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--text-secondary); }
+  .ongoing-dots span { width: 6px; height: 6px; border-radius: 50%; corner-shape: round; background: var(--text-secondary); }
   .ongoing-dots [aria-pressed="true"] span { background: var(--text); transform: scale(1.35); }
 </style>

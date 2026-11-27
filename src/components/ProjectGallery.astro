@@ -21,12 +21,11 @@ const sizes = '(max-width: 640px) calc(100vw - 28px), (max-width: 1148px) calc(1
     const priority = eagerFirst && index === 0;
     return (
       <li>
-        <a href={image.full} data-board target="_blank" rel="noopener" aria-label={`在新标签页查看原图：${image.title}`}>
           <img src={variants?.[0].src ?? image.src}
             srcset={variants?.map(({src, width}) => `${src} ${width}w`).join(', ')} sizes={variants ? sizes : undefined}
             width={image.width} height={image.height} alt={image.title}
-            loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
-        </a>
+            loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async"
+            data-work-image draggable="false" />
       </li>
     );
   })}

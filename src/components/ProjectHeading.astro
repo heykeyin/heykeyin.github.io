@@ -1,4 +1,5 @@
 ---
+import HeadingText from "./HeadingText.astro";
 interface Props {
   project: {
     title: string;
@@ -13,7 +14,7 @@ interface Props {
 const { project, level: Title = 'h1' } = Astro.props;
 ---
 <header class="detail-heading">
-  <Title>{project.title}</Title>
+  <Title><HeadingText text={project.title} /></Title>
   <p class="detail-description">{project.description}</p>
   <p class="detail-meta">{[project.year, project.type, project.platform].filter(Boolean).join(' · ')}</p>
   <ul class="detail-tags" aria-label="项目主题" role="list">{project.tags.map((tag) => <li>{tag}</li>)}</ul>

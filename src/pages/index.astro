@@ -1,4 +1,5 @@
 ---
+import HeadingText from "../components/HeadingText.astro";
 import { site } from '../data/site';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SelectedWorks from '../components/SelectedWorks.astro';
@@ -23,9 +24,9 @@ const tools = [
 
   <section class="site-shell home-hero" aria-labelledby="hero-title">
     <p class="home-hero-eyebrow">{site.name} · UI/UX DESIGNER</p>
-    <h1 id="hero-title">Portfolio.</h1>
-    <p class="home-hero-statement">让复杂产品变得清晰、易用。</p>
-    <p class="home-hero-intro">我是 Keyin，一名 UI/UX 设计师，专注 B 端平台与 Web 产品体验设计，关注业务逻辑、信息架构、交互体验与视觉落地。</p>
+    <h1 id="hero-title" lang="en">Portfolio.</h1>
+    <p class="home-hero-statement"><HeadingText text="让复杂产品变得清晰、易用。" /></p>
+    <p class="home-hero-intro">我是 Keyin，一名 UI/UX 设计师，主要负责 B 端平台与 Web 产品设计，也具备 C 端移动应用设计经验。关注业务逻辑、信息架构、交互体验与视觉落地。</p>
     <div class="home-hero-actions">
       <a class="button-pill button-primary" href="/portfolio/" data-portfolio-link>浏览综合作品集 <span aria-hidden="true">↗</span></a>
       <button class="button-pill" type="button" data-contact-trigger aria-haspopup="dialog" aria-controls="contact-modal">联系我</button>
@@ -38,13 +39,13 @@ const tools = [
   <SelectedWorks />
 
   <section class="site-shell home-section home-skills" aria-labelledby="skills-title">
-    <h2 id="skills-title">核心能力</h2>
+    <h2 id="skills-title"><HeadingText text="核心能力" /></h2>
     <ul class="home-skills-grid">
       {skills.map(({ title, icon, text }) => (
         <li>
           <span aria-hidden="true">{icon}</span>
           <div>
-            <h3>{title}</h3>
+            <h3><HeadingText text={title} /></h3>
             <p>{text}</p>
           </div>
         </li>
@@ -53,13 +54,13 @@ const tools = [
   </section>
 
   <section class="site-shell home-section home-tools" aria-labelledby="tools-title">
-    <h2 id="tools-title">AI 工具与工作流</h2>
+    <h2 id="tools-title"><HeadingText text="AI 工具与工作流" /></h2>
     <div class="home-tools-grid">
       {tools.map(({ title, icon, role, text }) => (
         <article class="home-tool">
           <div class="home-tool-heading">
             <img src={`/tool-logos/${icon}.svg`} width="24" height="24" alt="" loading="lazy" decoding="async" />
-            <h3>{title}</h3>
+            <h3><HeadingText text={title} /></h3>
           </div>
           <p class="home-tool-role">{role}</p>
           <p class="home-tool-description">{text}</p>

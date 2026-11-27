@@ -1,10 +1,11 @@
 ---
+import HeadingText from "./HeadingText.astro";
 import { site } from '../data/site';
 import CopyButton from './CopyButton.astro';
 ---
 <dialog class="contact-modal" id="contact-modal" aria-labelledby="contact-title" aria-describedby="contact-description">
   <div class="contact-heading">
-    <h2 id="contact-title">Contact / 保持联系</h2>
+    <h2 id="contact-title"><HeadingText text="Contact / 保持联系" /></h2>
     <form method="dialog">
       <button class="contact-close" type="submit" aria-label="关闭联系面板" autofocus>
         <span aria-hidden="true">×</span>
@@ -16,7 +17,7 @@ import CopyButton from './CopyButton.astro';
     <p id="contact-description">如果你对我的作品、项目经历或合作机会感兴趣，欢迎通过以下方式联系我。</p>
     <div class="contact-methods">
       <section class="contact-email" aria-labelledby="contact-email-title">
-        <h3 id="contact-email-title">Email</h3>
+        <h3 id="contact-email-title" lang="en">Email</h3>
         <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>
         <p>适合商务沟通、正式合作与作品集交流。</p>
         <div class="contact-copy">
@@ -24,7 +25,7 @@ import CopyButton from './CopyButton.astro';
         </div>
       </section>
       <section class="contact-wechat" aria-labelledby="contact-wechat-title">
-        <h3 id="contact-wechat-title">WeChat</h3>
+        <h3 id="contact-wechat-title" lang="en">WeChat</h3>
         <figure>
           <img src={site.wechatQr} width="665" height="665" alt="微信联系二维码" loading="lazy" />
           <figcaption>扫码添加微信好友。</figcaption>
@@ -74,7 +75,7 @@ import CopyButton from './CopyButton.astro';
     overscroll-behavior: contain;
     padding: clamp(20px, 5vw, 36px);
     border: 1px solid var(--line);
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-dialog);
     background: var(--surface-card);
     color: var(--text);
   }
@@ -99,7 +100,9 @@ import CopyButton from './CopyButton.astro';
   .contact-email > p { margin-top: 8px; }
   .contact-copy { margin-top: 16px; }
   .contact-copy button { min-height: var(--control-size); border-color: var(--line); }
-  .contact-copy button:hover { background: var(--surface-page); }
+  @media (hover: hover) {
+    .contact-copy button:hover { background: var(--surface-page); }
+  }
   .contact-wechat { padding-left: 24px; border-left: 1px solid var(--line); }
   figure { margin: 0; }
   img { display: block; width: min(132px, 100%); height: auto; }

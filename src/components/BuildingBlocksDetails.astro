@@ -1,0 +1,81 @@
+---
+import HeadingText from "./HeadingText.astro";
+import { buildingBlocksCase as project, buildingBlocksDesigns } from '../data/buildingblocks';
+import ProjectGallery from './ProjectGallery.astro';
+
+const designCopy = [
+  {
+    title: 'BuildingBlocks｜企业级 AI 平台',
+    description: '企业品牌官网改版设计，围绕企业 AI 平台能力、模型治理、行业解决方案与客户案例展开，建立清晰的品牌形象与产品信息架构。',
+  },
+  {
+    title: 'Aurevia AI｜企业 AI 工作空间',
+    description: 'AI 工作空间产品介绍页，重点展示多模型对话、智能体工作流与日常任务协作能力，呈现 AI 能力在实际办公场景中的应用方式。',
+  },
+];
+---
+<div class="buildingblocks-details">
+  <header class="detail-heading">
+    <h1><HeadingText text={project.title} /></h1>
+    <p class="detail-meta">BuildingBlocks · Aurevia AI</p>
+    <ul class="detail-tags" aria-label="项目主题" role="list">{project.tags.map(tag => <li>{tag}</li>)}</ul>
+  </header>
+
+  <section class="detail-heading" aria-labelledby="buildingblocks-intro">
+    <h2 id="buildingblocks-intro"><HeadingText text="01 项目介绍" /></h2>
+    <p class="detail-description">本项目围绕企业级 AI 产品及日常办公场景展开，包含 BuildingBlocks 企业品牌官网与 Aurevia AI 工作空间两个设计方向。</p>
+    <p class="detail-description">BuildingBlocks 主要展示企业 AI 平台的核心能力、模型治理、行业解决方案及应用价值；Aurevia AI 则聚焦日常工作场景，将多模型对话、AI 智能体与任务协作等能力整合到统一的工作空间中。</p>
+    <p class="detail-description">本次设计旨在通过清晰的信息架构、合理的内容组织与统一的视觉语言，让复杂的 AI 产品能力更容易被理解，同时提升产品展示的专业性与整体浏览体验。</p>
+    <p class="project-note"><strong>项目背景说明：</strong>本项目基于原有企业 AI 产品项目进行脱敏改版展示。为保护原始项目及相关业务信息，企业品牌、产品名称、部分业务内容与演示数据均进行了相应调整。BuildingBlocks 与 Aurevia AI 为本次作品集展示所使用的脱敏名称。</p>
+  </section>
+
+  <section class="detail-heading" aria-labelledby="buildingblocks-info">
+    <h2 id="buildingblocks-info"><HeadingText text="02 项目概览" /></h2>
+    <dl class="overview">
+      <div><dt>项目类型</dt><dd>企业 AI / B 端产品 / SaaS / Web 设计</dd></div>
+      <div><dt>设计范围</dt><dd>企业品牌官网、AI 工作空间产品介绍页</dd></div>
+      <div><dt>负责角色</dt><dd>个人独立负责</dd></div>
+      <div><dt>设计内容</dt><dd>项目规划、信息架构、内容策略、页面布局、交互设计及 UI 视觉设计</dd></div>
+    </dl>
+    <p class="project-note"><strong>素材与演示说明：</strong>项目中的部分辅助图片、图标及视觉素材选用自公开网络资源或素材库，并根据整体设计风格进行筛选与适配。Aurevia AI 工作空间中的部分界面内容、示例数据及场景信息为演示性设计内容，用于展示产品功能与使用方式，不代表真实业务数据。</p>
+  </section>
+
+  <section aria-labelledby="buildingblocks-design">
+    <h2 class="detail-heading" id="buildingblocks-design"><HeadingText text="03 设计展示" /></h2>
+    {buildingBlocksDesigns?.map(({ images }, index) => (
+      <section class="design-group" aria-labelledby={`buildingblocks-design-${index}`}>
+        <header class="detail-heading">
+          <h3 id={`buildingblocks-design-${index}`}><HeadingText text={designCopy[index].title} /></h3>
+          <p class="detail-description">{designCopy[index].description}</p>
+        </header>
+        <ProjectGallery images={images} eagerFirst={false} />
+      </section>
+    ))}
+  </section>
+</div>
+
+<style>
+  .buildingblocks-details .detail-heading { max-width: none; }
+  .buildingblocks-details > section { margin-block: clamp(32px, 4vw, 44px) 0; }
+  h2 { margin-bottom: 14px; font-size: clamp(20px, 2vw, 22px); font-weight: 650; }
+  h3 { font-size: clamp(16px, 1.6vw, 20px); font-weight: 600; }
+  .detail-description { max-width: none; margin: 0; font-size: 16px; line-height: 1.8; }
+  .detail-description + .detail-description { margin-top: 14px; }
+  .design-group + .design-group { margin-top: clamp(32px, 4vw, 44px); }
+  .design-group .detail-heading { margin-block: 0 16px; }
+  .design-group .detail-description { margin-top: 6px; }
+  .overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 0; }
+  .overview > div { border-top: 1px solid var(--line); padding-top: 8px; }
+  dt { font-weight: 600; }
+  dd { margin: 3px 0 0; color: var(--text-secondary); font-size: 16px; line-height: 1.8; }
+  .project-note {
+    margin-top: 18px;
+    padding: 12px 16px;
+    background: rgb(0 0 0 / 3%);
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .project-note strong { display: block; margin-bottom: 4px; color: var(--text); font-weight: 600; }
+  @media (max-width: 520px) { .overview { grid-template-columns: 1fr; gap: 10px; } }
+</style>

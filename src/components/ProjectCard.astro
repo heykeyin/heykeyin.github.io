@@ -1,4 +1,5 @@
 ---
+import HeadingText from "./HeadingText.astro";
 import previews from '../data/project-previews.json';
 
 interface Props {
@@ -15,7 +16,7 @@ const variants = previews[project.cover as keyof typeof previews]?.filter(varian
   <a draggable="false" href={`/work/${project.slug}/`} aria-current={current ? 'page' : undefined} data-track-project={project.slug}>
     <slot name="media">
       <div class="project-card-media">
-        <img src={variants?.[0].src ?? project.cover}
+        <img data-work-image src={variants?.[0].src ?? project.cover}
           srcset={variants?.map(({src, width}) => `${src} ${width}w`).join(', ')}
           sizes={sizes}
           width="1440" height="810" alt="" loading={eager ? 'eager' : 'lazy'}
@@ -24,7 +25,7 @@ const variants = previews[project.cover as keyof typeof previews]?.filter(varian
     </slot>
     <div class="project-card-caption">
       <h3 class="project-card-title">
-        <span class="project-card-title-text">{project.title}</span>
+        <span class="project-card-title-text"><HeadingText text={project.title} /></span>
         <span class="project-card-arrow" aria-hidden="true">→</span>
       </h3>
       <p class:list={["project-card-description", { "project-card-summary": summary }]}>{summary ?? project.description}</p>

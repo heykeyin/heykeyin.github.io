@@ -45,7 +45,9 @@
   gap: 24px;
 }
 .home-works-grid > .ongoing-card > .project-card { height: 100%; }
-.home-works-grid .project-card a:hover img { scale: none; }
+@media (hover: hover) {
+  .home-works-grid .project-card a:hover img { scale: none; }
+}
 
 .home-section { padding-top: var(--section-space); }
 .home-section h2 { margin-bottom: 34px; }
@@ -66,7 +68,8 @@
 .home-tools { padding-bottom: var(--section-space); }
 .home-tool {
   min-width: 0;
-  padding: clamp(16px, 2vw, 24px);
+  --tool-card-padding: clamp(16px, 2vw, 24px);
+  padding: var(--tool-card-padding);
   border-radius: var(--radius-card);
   background: #fbfbfb;
   border: 1px solid #e8e8e8;
@@ -78,7 +81,7 @@
   width: 42px;
   height: 42px;
   padding: 9px;
-  border-radius: 9px;
+  border-radius: max(var(--radius-min), calc(var(--radius-card) - var(--tool-card-padding)));
   background: #ededed;
 }
 .home-tool:nth-child(2) img { background: #e9edf7; }
