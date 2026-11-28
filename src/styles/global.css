@@ -96,6 +96,8 @@ h1, h2, h3, p { margin: 0; }
   place-items: center start;
   padding-top: max(28px, env(safe-area-inset-top));
 }
+.brand-wordmark { display: inline-flex; align-items: center; gap: .22em; }
+.error-header .keyin-mark, .site-footer-brand .keyin-mark { filter: invert(1); }
 .site-brand a {
   text-decoration: none;
   color: var(--text);

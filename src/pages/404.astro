@@ -1,4 +1,6 @@
 ---
+import BrandMark from '../components/BrandMark.astro';
+import BrandFavicon from '../components/BrandFavicon.astro';
 import HeadingText from "../components/HeadingText.astro";
 import Preloader from '../components/Preloader.astro';
 import CopyButton from '../components/CopyButton.astro';
@@ -15,12 +17,13 @@ const endpoint = import.meta.env.PUBLIC_404_FEEDBACK_URL?.trim() ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
     <title>{site.title}</title>
+    <BrandFavicon />
     <Analytics />
   </head>
   <body class="error-page">
     <Preloader />
     <header class="error-header">
-      <a href="/">{site.name}</a>
+      <a class="brand-wordmark" href="/"><BrandMark />{site.name}</a>
       <span>404</span>
     </header>
     <main class="error-main">
